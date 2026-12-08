@@ -19,6 +19,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.biome.Biome;
@@ -249,7 +250,7 @@ public class KafHUDClient {
 
     public static void toggle() {
         KafHUDClient.enabled = !KafHUDClient.enabled;
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.5f));
+        playUiSound(SoundEvents.UI_BUTTON_CLICK);
     }
 
     public static void copyCoordinates() {
@@ -270,7 +271,14 @@ public class KafHUDClient {
         //? if <26.1
         /*player.displayClientMessage(copiedMessage, true);*/
 
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_BELL, 1.5f));
+        playUiSound(SoundEvents.NOTE_BLOCK_BELL);
+    }
+
+    private static void playUiSound(Holder<SoundEvent> sound) {
+        //? if >=26.4
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound, 1.5F, 0.25F));
+        //? if <26.4
+        /*Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound, 1.5F));*/
     }
 
     public static void onClientTick() {
